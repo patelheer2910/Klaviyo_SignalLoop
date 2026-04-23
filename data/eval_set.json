@@ -1,0 +1,15 @@
+{
+  "description": "Held-out goals never shown in the user-facing app. Used by eval.py to score 'before loop' (zero-shot) vs 'after loop' (with retrieved feedback + critique). This is the credible improvement metric.",
+  "goals": [
+    "Win back customers who used to order weekly but stopped 60 days ago",
+    "Cart abandonment for high-value carts ($150+) that haven't checked out in 6 hours",
+    "Post-purchase upsell: customer just bought a starter kit, recommend the refill",
+    "Browse abandonment for visitors who looked at 3+ products in the same category",
+    "Welcome series email 1 of 3, focused on brand story not discount",
+    "VIP exclusive: invite top spenders to a private sample sale",
+    "Replenishment for skincare customers due for refill in 4 days",
+    "Birthday email for customers who never opened a previous birthday campaign",
+    "Re-engage subscribers who clicked but never purchased in last 90 days",
+    "Promote a new product launch to subscribers who bought from the related category"
+  ]
+}

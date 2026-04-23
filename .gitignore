@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+data/signals.db
+.DS_Store
+.streamlit/secrets.toml
+.claude
+.conda
+.vscode

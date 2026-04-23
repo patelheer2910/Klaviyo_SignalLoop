@@ -1,0 +1,296 @@
+[
+  {
+    "goal": "Win back customers who haven't purchased in 90 days",
+    "output": {
+      "segment_name": "Lapsed customers (90d no purchase)",
+      "segment_definition": "placed_order = true AND last_order_date <= today - 90 days AND email_consent = true",
+      "subject_lines": [
+        "{{ first_name|default:\"there\" }}, we miss you",
+        "It's been a minute - here's 15% off",
+        "What you missed since last time"
+      ],
+      "preview_text": "A small thank-you for coming back",
+      "email_body": "It's been about 90 days. We added a few new arrivals we think fit what you bought before, and 15% is yours through Sunday with code BACK15. No fine print - one click and you're back in.",
+      "send_time_recommendation": "Tuesday 10am local time"
+    },
+    "ratings": [
+      {"component": "segment", "rating": 5},
+      {"component": "subjects", "rating": 5},
+      {"component": "body", "rating": 4},
+      {"component": "overall", "rating": 5}
+    ]
+  },
+  {
+    "goal": "Re-engage subscribers who stopped opening our emails",
+    "output": {
+      "segment_name": "Email lapsed (opened 0 of last 10)",
+      "segment_definition": "email_consent = true AND opened_count_last_10_emails = 0 AND subscribed_at <= today - 60 days",
+      "subject_lines": [
+        "Should we keep emailing you?",
+        "{{ first_name|default:\"there\" }}, one quick question",
+        "Last email unless you tell us otherwise"
+      ],
+      "preview_text": "Tap once to stay in the loop",
+      "email_body": "We only want to be in inboxes that want us. Tap below if you'd like to keep hearing from us - otherwise we'll quietly stop. No hard feelings either way.",
+      "send_time_recommendation": "Thursday 4pm local time"
+    },
+    "ratings": [
+      {"component": "segment", "rating": 5},
+      {"component": "subjects", "rating": 4},
+      {"component": "body", "rating": 5},
+      {"component": "overall", "rating": 5}
+    ]
+  },
+  {
+    "goal": "Recover abandoned carts within the first 24 hours",
+    "output": {
+      "segment_name": "Cart abandoners - 1h and 24h triggers",
+      "segment_definition": "started_checkout = true AND completed_checkout = false AND checkout_started_at >= now - 24 hours",
+      "subject_lines": [
+        "{{ first_name|default:\"there\" }}, you left something behind",
+        "Your cart is still here",
+        "Want us to hold {{ event.cart_item_count }} items?"
+      ],
+      "preview_text": "We saved your spot - free ship over $50",
+      "email_body": "Your cart is sitting right where you left it. We held onto it. Free shipping kicks in at $50, and most orders ship same-day if you check out before 3pm.",
+      "send_time_recommendation": "Trigger 1: 1h after abandonment. Trigger 2: 24h after if still abandoned."
+    },
+    "ratings": [
+      {"component": "segment", "rating": 5},
+      {"component": "subjects", "rating": 5},
+      {"component": "body", "rating": 5},
+      {"component": "overall", "rating": 5}
+    ]
+  },
+  {
+    "goal": "Post-purchase thank you and ask for a review",
+    "output": {
+      "segment_name": "Recent buyers (5-7 days post-delivery)",
+      "segment_definition": "last_delivery_date >= today - 7 days AND last_delivery_date <= today - 5 days AND has_left_review = false",
+      "subject_lines": [
+        "How's your {{ event.last_product_name }}?",
+        "{{ first_name|default:\"there\" }}, quick favor?",
+        "Tell us how it's going - 10% off as thanks"
+      ],
+      "preview_text": "Your honest review helps the next customer",
+      "email_body": "Hope your order is settling in. If you have a minute, a short review helps the next person decide. We'll send you 10% off your next order as a small thank-you either way.",
+      "send_time_recommendation": "5 days after delivery confirmation, 11am local"
+    },
+    "ratings": [
+      {"component": "segment", "rating": 5},
+      {"component": "subjects", "rating": 4},
+      {"component": "body", "rating": 5},
+      {"component": "overall", "rating": 5}
+    ]
+  },
+  {
+    "goal": "Browse abandonment - viewed product, did not add to cart",
+    "output": {
+      "segment_name": "Browse abandoners (48h, no add-to-cart)",
+      "segment_definition": "viewed_product = true AND added_to_cart = false AND last_viewed_at >= now - 48 hours",
+      "subject_lines": [
+        "Still thinking about {{ event.viewed_product_name }}?",
+        "{{ first_name|default:\"there\" }}, the one you were eyeing",
+        "We saved your spot"
+      ],
+      "preview_text": "{{ event.viewed_product_name }} is still in stock",
+      "email_body": "You were checking out {{ event.viewed_product_name }} a bit ago. It's still here, still in stock, free ship over $50. Quick link below if you want to take another look.",
+      "send_time_recommendation": "4 hours after browse session ends"
+    },
+    "ratings": [
+      {"component": "segment", "rating": 4},
+      {"component": "subjects", "rating": 5},
+      {"component": "body", "rating": 4},
+      {"component": "overall", "rating": 4}
+    ]
+  },
+  {
+    "goal": "Welcome new subscribers with a discount",
+    "output": {
+      "segment_name": "New subscribers (first 24h)",
+      "segment_definition": "subscribed_at >= now - 24 hours AND order_count = 0",
+      "subject_lines": [
+        "Welcome aboard, {{ first_name|default:\"there\" }}",
+        "Glad you're here - 15% inside",
+        "First order on us (almost)"
+      ],
+      "preview_text": "Your code: WELCOME15",
+      "email_body": "Glad you're in. Here's 15% off your first order with code WELCOME15. Three things customers keep coming back for: [product 1], [product 2], [product 3]. Reply to this email anytime - it goes to a real person.",
+      "send_time_recommendation": "30 minutes after subscribe"
+    },
+    "ratings": [
+      {"component": "segment", "rating": 5},
+      {"component": "subjects", "rating": 5},
+      {"component": "body", "rating": 5},
+      {"component": "overall", "rating": 5}
+    ]
+  },
+  {
+    "goal": "VIP early access to new collection",
+    "output": {
+      "segment_name": "VIP customers (top 10% by lifetime value)",
+      "segment_definition": "lifetime_value > $500 OR order_count >= 5",
+      "subject_lines": [
+        "{{ first_name|default:\"there\" }}, you're in early",
+        "24 hours before anyone else",
+        "Your VIP look at the new drop"
+      ],
+      "preview_text": "Use code VIP24 - first 24 hours only",
+      "email_body": "You're one of our most loyal customers, so you get first look. The new collection goes public tomorrow, but it's yours to shop right now with code VIP24. Free shipping, no minimum.",
+      "send_time_recommendation": "Thursday 9am local, day before public launch"
+    },
+    "ratings": [
+      {"component": "segment", "rating": 5},
+      {"component": "subjects", "rating": 4},
+      {"component": "body", "rating": 5},
+      {"component": "overall", "rating": 5}
+    ]
+  },
+  {
+    "goal": "Replenishment reminder for repeat-purchase product",
+    "output": {
+      "segment_name": "Due for reorder (avg cycle reached)",
+      "segment_definition": "last_order_date <= today - avg_repurchase_days AND repurchase_category = true",
+      "subject_lines": [
+        "Running low on {{ event.last_product_name }}?",
+        "{{ first_name|default:\"there\" }}, time to restock?",
+        "One-tap reorder ready"
+      ],
+      "preview_text": "Subscribe and save 10% on every refill",
+      "email_body": "Based on your usual pace, you're probably running low on {{ event.last_product_name }}. One-tap reorder below. Switch to subscribe-and-save and it ships automatically with 10% off.",
+      "send_time_recommendation": "3 days before predicted runout"
+    },
+    "ratings": [
+      {"component": "segment", "rating": 5},
+      {"component": "subjects", "rating": 4},
+      {"component": "body", "rating": 4},
+      {"component": "overall", "rating": 4}
+    ]
+  },
+  {
+    "goal": "Birthday gift email",
+    "output": {
+      "segment_name": "Birthday this week",
+      "segment_definition": "birthday_month = current_month AND birthday_day >= today AND birthday_day <= today + 7",
+      "subject_lines": [
+        "Happy birthday week, {{ first_name|default:\"there\" }}",
+        "A little something for your birthday",
+        "Open me - it's your day"
+      ],
+      "preview_text": "20% off, no minimum, 14 days",
+      "email_body": "Happy birthday week. 20% off anything in the store, no minimum, valid for 14 days. Treat yourself - you've earned it.",
+      "send_time_recommendation": "Morning of birthday, 9am local"
+    },
+    "ratings": [
+      {"component": "segment", "rating": 5},
+      {"component": "subjects", "rating": 5},
+      {"component": "body", "rating": 5},
+      {"component": "overall", "rating": 5}
+    ]
+  },
+  {
+    "goal": "Flash sale weekend promo to engaged subscribers",
+    "output": {
+      "segment_name": "Engaged subscribers (opened or clicked in last 30d)",
+      "segment_definition": "(last_open_at >= now - 30 days OR last_click_at >= now - 30 days) AND email_consent = true",
+      "subject_lines": [
+        "{{ first_name|default:\"there\" }}, 48 hours only",
+        "Weekend pricing - starts now",
+        "Three categories, 25% off"
+      ],
+      "preview_text": "Saturday and Sunday only - ends midnight",
+      "email_body": "Three categories are 25% off through Sunday at midnight: [cat 1], [cat 2], [cat 3]. No code, prices are live on the site. Free shipping over $50.",
+      "send_time_recommendation": "Saturday 8am local time"
+    },
+    "ratings": [
+      {"component": "segment", "rating": 4},
+      {"component": "subjects", "rating": 4},
+      {"component": "body", "rating": 5},
+      {"component": "overall", "rating": 4}
+    ]
+  },
+  {
+    "goal": "Get lapsed customers back",
+    "output": {
+      "segment_name": "All customers",
+      "segment_definition": "all_customers = true",
+      "subject_lines": [
+        "WE MISS YOU!!!",
+        "Don't miss out!",
+        "LAST CHANCE - act now!"
+      ],
+      "preview_text": "Big sale inside",
+      "email_body": "Hey there! It's been a while since we've heard from you. We have so many amazing new things we know you'll love. Don't miss out on these incredible deals! Click below to check us out. Act now before it's too late!",
+      "send_time_recommendation": "Whenever"
+    },
+    "ratings": [
+      {"component": "segment", "rating": 1},
+      {"component": "subjects", "rating": 1},
+      {"component": "body", "rating": 2},
+      {"component": "overall", "rating": 1}
+    ]
+  },
+  {
+    "goal": "Promote new collection to all subscribers",
+    "output": {
+      "segment_name": "Everyone",
+      "segment_definition": "subscribed = true",
+      "subject_lines": [
+        "NEW COLLECTION IS HERE!!!",
+        "You won't believe this drop",
+        "Don't miss out!"
+      ],
+      "preview_text": "Check it out",
+      "email_body": "Hey! We just launched our amazing new collection and we know you'll absolutely love it. There's something for everyone. Don't miss out - check it out today!",
+      "send_time_recommendation": "ASAP"
+    },
+    "ratings": [
+      {"component": "segment", "rating": 1},
+      {"component": "subjects", "rating": 2},
+      {"component": "body", "rating": 1},
+      {"component": "overall", "rating": 1}
+    ]
+  },
+  {
+    "goal": "Cart abandonment email",
+    "output": {
+      "segment_name": "Abandoners",
+      "segment_definition": "abandoned_cart = true",
+      "subject_lines": [
+        "Hey! You forgot something!",
+        "Don't miss out on your cart!",
+        "Last chance to checkout!"
+      ],
+      "preview_text": "Your cart is waiting",
+      "email_body": "Hey! It looks like you left some items in your cart. Don't miss out - they're going fast! Click below to complete your purchase before they're gone.",
+      "send_time_recommendation": "Send it whenever"
+    },
+    "ratings": [
+      {"component": "segment", "rating": 2},
+      {"component": "subjects", "rating": 2},
+      {"component": "body", "rating": 2},
+      {"component": "overall", "rating": 2}
+    ]
+  },
+  {
+    "goal": "Welcome new email subscribers",
+    "output": {
+      "segment_name": "New people",
+      "segment_definition": "new_subscriber = true",
+      "subject_lines": [
+        "Welcome!",
+        "Thanks for signing up!",
+        "We're so excited!"
+      ],
+      "preview_text": "Welcome to the family",
+      "email_body": "Hi there! Thanks so much for signing up. We're so excited to have you join our community. Stay tuned for amazing emails coming your way! Don't miss out!",
+      "send_time_recommendation": "Right away"
+    },
+    "ratings": [
+      {"component": "segment", "rating": 2},
+      {"component": "subjects", "rating": 2},
+      {"component": "body", "rating": 2},
+      {"component": "overall", "rating": 2}
+    ]
+  }
+]
